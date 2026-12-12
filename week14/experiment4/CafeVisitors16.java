@@ -8,8 +8,8 @@ public class CafeVisitors16 {
         }
     }
     public static void main(String[] args) {
-        listVisitors("Ali", "Faiz", "Dewi");
-        listVisitors("Talha");
-        listVisitors("Jehan", "Arsila", "Novita", "Oka");
+        listVisitors("Ali", "Budi", "Citra");
+        listVisitors("Andi");
+        listVisitors("Doni", "Eti", "Fahmi", "Galih");
     }
 }

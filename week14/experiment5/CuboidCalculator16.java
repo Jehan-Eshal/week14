@@ -18,6 +18,7 @@ public class CuboidCalculator16 {
 
         area = calculateArea(length, width);
         System.out.println("The area of thee rectangle is " + area);
+        
         volume = calculateVolume(height, length, width);
         System.out.println("The volume of the cuboid is " + volume);
 

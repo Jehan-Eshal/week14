@@ -1,7 +1,7 @@
 import java.util.Scanner;
 
 public class Cafe16 {
-    int calculateTotalPriceAttendanceNo(int menuChoice, int itemCount) {
+    public static int calculateTotalPriceAttendanceNo(int menuChoice, int itemCount) {
         int[] itemPrices = {15000, 20000, 22000, 12000, 10000, 18000};
 
         int totalPrice = itemPrices[menuChoice - 1] * itemCount;
