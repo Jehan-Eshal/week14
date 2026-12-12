@@ -1,5 +1,3 @@
-package week14;
-
 import java.util.Scanner;
 
 public class LaundrySummary16 {
