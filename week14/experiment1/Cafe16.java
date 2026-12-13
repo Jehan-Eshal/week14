@@ -1,9 +1,9 @@
-package week14;
-
-import java.util.Scanner;
+package week14.experiment1;
 
 public class Cafe16 {
         public static void Menu() {
+    }
+    public static void main(String[] args) {
         System.out.println("===== CAFE RESTAURANT MENU =====");
         System.out.println("1. Black Coffee - Rp 15,000");
         System.out.println("2. Cappuccino - Rp 20,000");
@@ -13,8 +13,6 @@ public class Cafe16 {
         System.out.println("6. Fried Noodles - Rp 18,000");
         System.out.println("================================");
         System.out.println("Please choose the menu you would like.");
-    }
-    public static void main(String[] args) {
         Menu();
     }
 }

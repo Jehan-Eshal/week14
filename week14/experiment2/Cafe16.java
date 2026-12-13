@@ -1,6 +1,11 @@
+import java.util.Scanner;
+
 public class Cafe16 {
-    public static void Menu(String customerName, boolean isMember) {
+    public static void Menu(String customerName, boolean isMember, int visitHour) {
         System.out.println("Welcome, " + customerName + "!");
+        if (visitHour >= 14 && visitHour <= 16) {
+            System.out.println("Happy Hour! 20% discount on all drinks");
+}
 
     if (isMember) {
     System.out.println("You are a member, enjoy 10% off every purchase!");
@@ -17,6 +22,18 @@ public class Cafe16 {
     System.out.println("Please choose the menu you would like.");
     }
     public static void main(String[] args) {
-        Menu("Andi", true);
-    }
+    Scanner sc = new Scanner(System.in);
+
+    System.out.print("Enter customer name: ");
+    String name = sc.nextLine();
+
+    System.out.print("Are you a member? (y/n): ");
+    boolean member = sc.nextLine().trim().equalsIgnoreCase("y");
+
+    System.out.print("Enter visit hour (0-23): ");
+    int hour = sc.nextInt();
+
+    Menu(name, member, hour);
+    sc.close();
+}
 }

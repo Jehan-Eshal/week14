@@ -7,7 +7,23 @@ public class Cafe16 {
         int totalPrice = itemPrices[menuChoice - 1] * itemCount;
         return totalPrice;
     }
+    public static int calculateDiscount(int total, String promoCode, boolean isMember) {
+    int percent = 0;
 
+    if (promoCode.equals("DISCOUNT50")) {
+        percent = 50;
+    } else if (promoCode.equals("DISCOUNT30")) {
+        percent = 30;
+    } else {
+        System.out.println("Invalid promo code");
+    }
+
+    if (isMember) {
+        percent += 10;
+    }
+
+    return total * percent / 100; // multiply first, then divide
+}
     public static void Menu(String customerName, boolean isMember) {
         System.out.println("Welcome, " + customerName + "!");
         if (isMember) {
@@ -24,16 +40,36 @@ public class Cafe16 {
         System.out.println("================================");
         System.out.println("Please choose the menu you would like.");
     }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         Menu("Andi", true);
-        System.out.print("\nEnter the menu number you want to order: ");
-        int menuChoice = sc.nextInt();
-        System.out.print("Enter the number of items you want to order: ");
-        int itemCount = sc.nextInt();
 
-        int totalPayment = calculateTotalPriceAttendanceNo(menuChoice, itemCount);
+        int grandTotal = 0;
 
-        System.out.println("Total price for your order: Rp" + totalPayment);
+        while (true) {
+            System.out.print("\nEnter the menu number you want to order (0 to finish): ");
+            int menuChoice = sc.nextInt();
+
+            if (menuChoice == 0) {
+                break;
+            }
+            if (menuChoice < 1 || menuChoice > 6) {
+                System.out.println("Menu not available");
+                continue;
+            }
+
+            System.out.print("Enter the number of items you want to order: ");
+            int itemCount = sc.nextInt();
+
+            if (itemCount <= 0) {
+                System.out.println("The number of items must be at least 1");
+                continue;
+            }
+
+            grandTotal += calculateTotalPriceAttendanceNo(menuChoice, itemCount);
+        }
+
+        System.out.println("Grand total for your order: Rp" + grandTotal);
     }
 }
